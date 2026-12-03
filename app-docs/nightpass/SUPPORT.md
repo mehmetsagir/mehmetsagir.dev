@@ -30,7 +30,7 @@ Open _Settings → [your name] → Subscriptions_ on your iPhone, or Settings �
 
 ## What does Pro include?
 
-Every visible pass (the free version shows ISS passes), automatic pass alerts, the cloud filter, live AR sky tracking, launch visibility, Live Activities, an unlimited collection, up to 5 saved places and all share card themes. Pro is available weekly, monthly or yearly; the yearly plan starts with a free trial.
+Every visible pass (the free version shows ISS passes), automatic pass alerts, the cloud filter, live AR sky tracking, launch visibility, Live Activities, an unlimited collection, up to 5 saved places and all share card themes. Pro is available weekly, monthly or yearly, and sometimes as a one-time lifetime special offer.
 
 ## Requirements
 
@@ -38,7 +38,7 @@ iPhone with iOS 18 or later. The Apple Watch app needs watchOS 11 or later. No a
 
 ## Privacy
 
-Nightpass collects no data. Details are in the [privacy policy](/nightpass/privacy-policy).
+Nightpass has no account and does not track you. It collects only anonymous usage statistics and your subscription status, neither linked to your identity. Details are in the [privacy policy](/nightpass/privacy-policy).
 
 ## Contact
 

@@ -1,15 +1,15 @@
 # Terms of Use
 
-Nightpass — last updated 24 November 2026
+Nightpass — last updated 1 December 2026
 
 These terms apply to your use of the Nightpass app. Nightpass is licensed to you under [Apple's Standard Licensed Application End User License Agreement](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/); these terms add the points below. By using the app you agree to both.
 
-## Nightpass Pro subscriptions
+## Nightpass Pro
 
 - Nightpass Pro is offered as an auto-renewable subscription: weekly, monthly or yearly. Prices are shown in the app before you buy and may vary by country.
+- Some users may also be offered Nightpass Pro as a one-time lifetime purchase. It is paid once, does not renew and stays available on the Apple Account that bought it.
 - Payment is charged to your Apple Account when you confirm the purchase.
 - The subscription renews automatically at the same price unless it is cancelled at least 24 hours before the end of the current period. Your account is charged for renewal within 24 hours before the period ends.
-- The yearly plan may include a free trial. If you do not cancel before the trial ends, the yearly subscription starts and is charged. Any unused part of a free trial is forfeited when you buy a subscription.
 - You can manage or cancel your subscription in your Apple Account settings at any time. Cancelling stops the next renewal; the current period stays active until it ends.
 - Refunds are handled by Apple under its own policies.
 
