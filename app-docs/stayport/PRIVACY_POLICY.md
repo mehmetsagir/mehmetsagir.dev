@@ -4,7 +4,7 @@ Stayport — last updated 23 December 2026
 
 Stayport counts the days you spend in each country (and each US state), so you can keep track of visa limits such as the Schengen 90/180 rule and of tax residency day counts. This policy describes what the app uses, where it goes and what stays on your device.
 
-**Stayport collects no data.** There is no account, no server of ours, no advertising, no analytics and no tracking. We never receive your location, your travel history or anything else you enter.
+**We never see where you have been.** Your location, your days, your trips, your documents and anything you type stay on your devices and in your own iCloud. There is no account and there are no ads in the app. We do receive anonymous usage and subscription data, described below, and it never contains a country, state, city, date or trip you recorded.
 
 ## Your location
 
@@ -43,13 +43,23 @@ All notifications are scheduled locally on your iPhone: limit warnings, trip ale
 
 Subscriptions are handled by Apple through the App Store. We never see your payment details. Stayport only checks with Apple whether your subscription is active.
 
+Subscription status is managed by [RevenueCat](https://www.revenuecat.com/privacy), which receives your App Store purchase records for Stayport, a random app user ID, and basic app and device information such as the iOS version. RevenueCat also decides which subscription options you are shown, because we test different plans.
+
+## Anonymous usage data
+
+To see which parts of the app work, Stayport sends anonymous events to [Mixpanel](https://mixpanel.com/legal/privacy-policy), stored on servers in the European Union: screens opened, onboarding steps, the plans viewed or bought, and simple counts such as how many trips were imported. Each install gets a random ID that is not linked to your name, email or Apple Account. Events include the app version, device model, iOS version, language and App Store country. We have turned off looking up a location from your IP address.
+
+## Apple Search Ads
+
+If you installed Stayport after tapping an ad on the App Store, Apple can tell us which campaign it was (Apple AdServices attribution). RevenueCat receives this and may pass it to SplitMetrics, the tool we use to manage those ads. Stayport does not use the advertising identifier and does not track you across other companies' apps or websites.
+
 ## Deleting your data
 
 Open Settings → Erase all my data in Stayport. Deleting the app removes the data on your device; data synced to iCloud can be removed in iOS Settings → [your name] → iCloud → Manage Account Storage.
 
 ## Children
 
-Stayport is not directed at children under 13 and collects no data from anyone.
+Stayport is not directed at children under 13.
 
 ## Not legal or tax advice
 
