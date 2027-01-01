@@ -16,7 +16,7 @@
     "@tailwindcss/postcss": "^4.1.18",
     "@vercel/analytics": "^1.6.1",
     "classnames": "^2.5.1",
-    "next": "^16.2.3",
+    "next": "^16.5.3",
     "react": "^19.2.3",
     "react-dom": "19.2.3",
     "react-markdown": "^10.1.0",
@@ -38,7 +38,7 @@
     "eslint-plugin-tailwindcss": "^3.18.2",
     "husky": "^9.1.7",
     "lint-staged": "^16.2.7",
-    "postcss": "^8.5.10",
+    "postcss": "^8.5.23",
     "prettier": "^3.7.4",
     "tailwindcss": "^4.1.18"
   }
