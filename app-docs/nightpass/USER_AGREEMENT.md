@@ -20,7 +20,7 @@ Pass times, directions, brightness, cloud forecasts and launch visibility are pr
 
 ## Third-party data
 
-Orbit data comes from CelesTrak, launch data from Launch Library 2 by The Space Devs, and weather from Apple Weather. Their availability is outside our control, and features that depend on them may be temporarily unavailable.
+Orbit data comes from CelesTrak and SatNOGS DB, launch data from Launch Library 2 by The Space Devs, and weather from Apple Weather. Their availability is outside our control, and features that depend on them may be temporarily unavailable.
 
 ## Acceptable use
 
