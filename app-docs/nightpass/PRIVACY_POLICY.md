@@ -34,7 +34,7 @@ This data is shared with the app's widgets and Apple Watch app on your own devic
 
 ## Notifications
 
-All notifications are scheduled locally on your iPhone; no push server is involved. They are pass and launch alerts and, if you are not a Nightpass Pro member, occasional notifications about a special offer for Nightpass Pro. You can turn the offer notifications off in Settings → Alerts → Special offers, and all notifications off in the iOS Settings app.
+All notifications are scheduled locally on your iPhone; no push server is involved. They are pass and launch alerts and, if you are not a Nightpass Pro member, occasional notifications about a special offer for Nightpass Pro. You can turn notifications off at any time in the iOS Settings app.
 
 ## Usage statistics
 
@@ -61,7 +61,7 @@ For ads in the App Store, Apple tells the app which of our campaigns an install 
 
 Nightpass Pro is sold through Apple as an auto-renewable subscription (weekly, monthly or yearly) or, as a special offer, a one-time lifetime purchase. Apple processes the payment; we never receive your payment details or your Apple Account information.
 
-Subscriptions are managed with [RevenueCat](https://www.revenuecat.com), which receives your App Store purchase history (which plan, when it started and renews, and refunds) together with a random identifier created on your device. It is not linked to your name, email or Apple Account, and it is never used for advertising or tracking. We use it to know whether Pro is active and to see, in aggregate, how subscriptions perform. RevenueCat handles it under the [RevenueCat Privacy Policy](https://www.revenuecat.com/privacy).
+Subscriptions are managed with [RevenueCat](https://www.revenuecat.com), which receives your App Store purchase history (which plan, when it started and renews, and refunds) together with a random identifier created on your device. It is not linked to your name, email or Apple Account, and it is not used to track you across other companies' apps or websites. We use it to know whether Pro is active and to see, in aggregate, how subscriptions perform. RevenueCat handles it under the [RevenueCat Privacy Policy](https://www.revenuecat.com/privacy).
 
 ## Children
 
