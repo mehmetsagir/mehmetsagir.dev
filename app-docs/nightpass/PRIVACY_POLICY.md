@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Nightpass — last updated 26 December 2026
+Nightpass — last updated 30 December 2026
 
 Nightpass tells you which satellites, space stations and rockets are passing over you, and when to look up. This policy describes what the app uses, where it goes and what stays on your device.
 
@@ -62,6 +62,8 @@ For ads in the App Store, Apple tells the app which of our campaigns an install 
 Nightpass Pro is sold through Apple as an auto-renewable subscription (weekly, monthly or yearly) or, as a special offer, a one-time lifetime purchase. Apple processes the payment; we never receive your payment details or your Apple Account information.
 
 Subscriptions are managed with [RevenueCat](https://www.revenuecat.com), which receives your App Store purchase history (which plan, when it started and renews, and refunds) together with a random identifier created on your device. It is not linked to your name, email or Apple Account, and it is not used to track you across other companies' apps or websites. We use it to know whether Pro is active and to see, in aggregate, how subscriptions perform. RevenueCat handles it under the [RevenueCat Privacy Policy](https://www.revenuecat.com/privacy).
+
+If you ask Apple for a refund, RevenueCat sends Apple, on our behalf, usage and consumption information about that purchase and our preference on the outcome. This is used only to help Apple decide on the refund.
 
 ## Children
 

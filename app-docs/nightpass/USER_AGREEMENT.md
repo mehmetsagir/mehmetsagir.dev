@@ -1,6 +1,6 @@
 # Terms of Use
 
-Nightpass — last updated 1 December 2026
+Nightpass — last updated 30 December 2026
 
 These terms apply to your use of the Nightpass app. Nightpass is licensed to you under [Apple's Standard Licensed Application End User License Agreement](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/); these terms add the points below. By using the app you agree to both.
 
@@ -12,6 +12,7 @@ These terms apply to your use of the Nightpass app. Nightpass is licensed to you
 - The subscription renews automatically at the same price unless it is cancelled at least 24 hours before the end of the current period. Your account is charged for renewal within 24 hours before the period ends.
 - You can manage or cancel your subscription in your Apple Account settings at any time. Cancelling stops the next renewal; the current period stays active until it ends.
 - Refunds are handled by Apple under its own policies.
+- If you ask Apple for a refund, Apple may ask us for information about the purchase. By using the app and making in-app purchases, you consent to us sharing usage and consumption information about the purchased content with Apple, through our subscription provider RevenueCat, together with our preference on the outcome. It is shared only as needed for Apple's refund decision, and Apple makes that decision.
 
 ## Accuracy
 
