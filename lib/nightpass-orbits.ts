@@ -4,12 +4,14 @@ import { tmpdir } from 'os';
 import { join } from 'path';
 import { gunzipSync, gzipSync } from 'zlib';
 
+import { type CometOrbit, cometOrbits } from './nightpass-comets';
+
 /**
  * Copy of the public CelesTrak orbit files for the Nightpass app.
  *
  * CelesTrak does not answer every network. This server asks it a few times a
  * day and the app reads the copy from here. Requests from the app never cause
- * a request to CelesTrak.
+ * a request to CelesTrak. The comets come from NASA/JPL in the same way.
  */
 
 const SOURCE = process.env.NIGHTPASS_ORBIT_SOURCE ?? 'https://celestrak.org';
@@ -21,12 +23,14 @@ const HOUR = 60 * MINUTE;
 /** How long a file may be overdue. Then it is not handed out any more and the
  *  app asks CelesTrak itself. */
 const GRACE = 12 * HOUR;
+/** Comets move slowly: their orbits hold for weeks. */
+const COMET_GRACE = 21 * 24 * HOUR;
 
 const group = (name: string) =>
   `/NORAD/elements/gp.php?GROUP=${name}&FORMAT=json`;
 
 /** The app's file names. `recent` comes before the file that is cut by it. */
-const FEEDS: Record<string, { path: string; every: number }> = {
+const FEEDS: Record<string, { path?: string; every: number }> = {
   stations: { path: group('stations'), every: 2 * HOUR },
   visual: { path: group('visual'), every: 2 * HOUR },
   recent: { path: group('last-30-days'), every: 2 * HOUR },
@@ -40,7 +44,8 @@ const FEEDS: Record<string, { path: string; every: number }> = {
   'earth-observation': { path: group('resource'), every: 12 * HOUR },
   science: { path: group('science'), every: 12 * HOUR },
   oneweb: { path: group('oneweb'), every: 12 * HOUR },
-  geostationary: { path: group('geo'), every: 12 * HOUR }
+  geostationary: { path: group('geo'), every: 12 * HOUR },
+  comets: { every: 24 * HOUR }
 };
 
 /** What the app's orbit calculation reads; the rest is left out. */
@@ -91,7 +96,7 @@ const mirror: Mirror = (shared.nightpassOrbits ??= {
 
 const launchOf = (record: OrbitRecord) => String(record.OBJECT_ID).slice(0, 8);
 
-const unpacked = (copy: Copy): OrbitRecord[] =>
+const unpacked = (copy: Copy) =>
   JSON.parse(gunzipSync(copy.packed).toString('utf8'));
 
 /** Checks an answer and brings it into the app's shape. */
@@ -112,7 +117,7 @@ function slimmed(name: string, body: unknown): OrbitRecord[] {
     // Only trains that are still together: launched in the last 30 days.
     const recent = mirror.copies.recent;
     if (!recent) throw new Error('needs the recent launches first');
-    const launches = new Set(unpacked(recent).map(launchOf));
+    const launches = new Set((unpacked(recent) as OrbitRecord[]).map(launchOf));
     records = records.filter(record => launches.has(launchOf(record)));
     return records;
   }
@@ -123,7 +128,10 @@ function slimmed(name: string, body: unknown): OrbitRecord[] {
   return records;
 }
 
-const copyOf = (records: OrbitRecord[], fetchedAt: number): Copy => {
+const copyOf = (
+  records: OrbitRecord[] | CometOrbit[],
+  fetchedAt: number
+): Copy => {
   const text = JSON.stringify(records);
   return {
     packed: gzipSync(text),
@@ -133,9 +141,22 @@ const copyOf = (records: OrbitRecord[], fetchedAt: number): Copy => {
   };
 };
 
+async function store(name: string, records: OrbitRecord[] | CometOrbit[]) {
+  const copy = copyOf(records, Date.now());
+  mirror.copies[name] = copy;
+  mirror.nextTry[name] = copy.fetchedAt + FEEDS[name].every;
+  mirror.problems[name] = undefined;
+  await keep(name, copy).catch(() => undefined);
+}
+
 async function refresh(name: string) {
   const { path, every } = FEEDS[name];
   try {
+    if (!path) {
+      const before = mirror.copies[name];
+      await store(name, await cometOrbits(before ? unpacked(before) : []));
+      return;
+    }
     const response = await fetch(SOURCE + path, {
       headers: { Accept: 'application/json', 'User-Agent': 'orbit-copy/1.0' },
       cache: 'no-store',
@@ -147,11 +168,7 @@ async function refresh(name: string) {
       mirror.problems[name] = `answer ${response.status}`;
       return;
     }
-    const copy = copyOf(slimmed(name, await response.json()), Date.now());
-    mirror.copies[name] = copy;
-    mirror.nextTry[name] = copy.fetchedAt + every;
-    mirror.problems[name] = undefined;
-    await keep(name, copy).catch(() => undefined);
+    await store(name, slimmed(name, await response.json()));
   } catch (error) {
     mirror.nextTry[name] = Date.now() + 30 * MINUTE;
     mirror.problems[name] = error instanceof Error ? error.message : 'unknown';
@@ -211,7 +228,8 @@ export async function startOrbitMirror() {
 }
 
 const isFresh = (name: string, copy: Copy) =>
-  Date.now() - copy.fetchedAt < FEEDS[name].every + GRACE;
+  Date.now() - copy.fetchedAt <
+  FEEDS[name].every + (FEEDS[name].path ? GRACE : COMET_GRACE);
 
 export function orbitFile(name: string): Copy | undefined {
   const copy = Object.hasOwn(FEEDS, name) ? mirror.copies[name] : undefined;
