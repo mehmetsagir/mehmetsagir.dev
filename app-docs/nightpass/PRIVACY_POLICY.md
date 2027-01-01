@@ -4,7 +4,7 @@ Nightpass — last updated 26 December 2026
 
 Nightpass tells you which satellites, space stations and rockets are passing over you, and when to look up. This policy describes what the app uses, where it goes and what stays on your device.
 
-**Nightpass collects very little data.** There is no account, no server of ours and no ads in the app, and we never ask for or use your advertising identifier. Apart from Apple, these companies receive anonymous data: RevenueCat (your subscription status, see Payments), Mixpanel and Google Firebase (usage statistics and crash reports, see Usage statistics and Crash reports) and Meta (measurement of our own ads, see Ad measurement). When you identify something you saw, an approximate position is also sent to an aircraft data service (see Your location).
+**Nightpass collects very little data.** There is no account, we do not collect your data on a server of ours, and there are no ads in the app, and we never ask for or use your advertising identifier. Apart from Apple, these companies receive anonymous data: RevenueCat (your subscription status, see Payments), Mixpanel and Google Firebase (usage statistics and crash reports, see Usage statistics and Crash reports) and Meta (measurement of our own ads, see Ad measurement). When you identify something you saw, an approximate position is also sent to an aircraft data service (see Your location).
 
 ## Your location
 
@@ -17,7 +17,7 @@ Nightpass tells you which satellites, space stations and rockets are passing ove
 
 ## Data the app downloads
 
-Nightpass downloads public orbit data from [CelesTrak](https://celestrak.org) and launch schedules from [Launch Library 2 by The Space Devs](https://thespacedevs.com). These downloads contain no personal information and no location; they are the same for every user.
+Nightpass downloads public orbit data from [CelesTrak](https://celestrak.org), from a copy of these files on our website mehmetsagir.dev or, if neither answers, from [SatNOGS DB](https://db.satnogs.org), and launch schedules from [Launch Library 2 by The Space Devs](https://thespacedevs.com). These downloads contain no personal information and no location; they are the same for every user.
 
 ## Camera and motion
 
